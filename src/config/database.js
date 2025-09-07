@@ -1,5 +1,10 @@
 require('dotenv').config();
 
+console.log("STRIPE_SECRET_KEY:", process.env.STRIPE_SECRET_KEY);
+
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+module.exports = stripe;
+
 module.exports = {
 	dialect: "postgres",
 	host: process.env.DB_HOST || "localhost",
